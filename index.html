@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Cricket Analyzer</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0c0c0e; color: white; text-align: center; margin: 0; }
+        header { padding: 30px; background: #16161a; border-bottom: 3px solid #00d4ff; }
+        .upload-card { margin: 40px auto; background: #1c1c22; padding: 40px; border-radius: 20px; width: fit-content; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        select, input, button { padding: 15px; margin: 10px; border-radius: 10px; border: 1px solid #333; font-size: 1rem; }
+        button { background: #00d4ff; color: black; font-weight: bold; cursor: pointer; border: none; padding: 15px 40px; }
+        .result-box { margin-top: 30px; border: 6px solid #222; border-radius: 15px; display: inline-block; overflow: hidden; background: #000; }
+        .footer { margin-top: 60px; padding: 20px; color: #444; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="color:#00d4ff; margin:0;">POSTURE-BASED CRICKET ANALYSIS</h1>
+        <p style="color:#888;">AI & ML Department | Marian Engineering College</p>
+    </header>
+
+    <div class="upload-card">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <select name="shot_type">
+                <option value="front_foot_drive">Front Foot Drive</option>
+                <option value="bowling_action">Bowling Action</option>
+                <option value="stance">Batting Stance</option>
+            </select>
+            <input type="file" name="file" accept="video/*" required>
+            <br><br>
+            <button type="submit">ANALYZE VIDEO QUALITY</button>
+        </form>
+    </div>
+
+    {% if video_file %}
+    <div class="result-box">
+        <img src="{{ url_for('video_feed', filename=video_file, shot_type=shot_type) }}" width="850">
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Team: Sai Vishnu | Jinil | Bilal | Nabuhan<br>
+        Guided by: Mrs. Jyotsna A
+    </div>
+</body>
+</html>
